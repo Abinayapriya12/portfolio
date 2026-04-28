@@ -13,8 +13,7 @@ function App() {
     
   return (
     <>
-   <div className ="bg-white text-gray-800 dark:bg-black dark:text-gray-100 transition-colors duration-300">
-   </div>
+   
    <div className=" dark:bg-black  dark:text-white">
       <Header/>
       <About/>
