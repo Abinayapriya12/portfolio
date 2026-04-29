@@ -42,8 +42,8 @@ function Resume() {
         </motion.p>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl bg-white dark:bg-gray-800">
+      <div className="max-w-2xl mx-auto px-4  sm:px-6 lg:px-8">
+        <div className="rounded-2xl shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl bg-white dark:bg-gray-800 pb-1">
           <div className="flex text-center justify-center pt-4 ">
             <svg 
               xmlns="http://www.w3.org/2000/svg" 

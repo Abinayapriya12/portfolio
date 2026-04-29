@@ -178,14 +178,9 @@ function Skills() {
         })}
       </div>
 
-      <motion.div 
-        className="mt-16 text-center relative z-10"
-        initial={{ opacity: 0, y: 50 }}
-        animate={isVisible ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: 0.6 }}
-      >
+      
         <motion.h3 
-          className="text-2xl md:text-3xl font-bold mb-2 text-gray-800 dark:text-white"
+          className="text-2xl justify-center md:text-3xl font-bold mb-2 text-gray-800 dark:text-white"
           whileHover={{ scale: 1.02 }}
         >
           Other Technologies
@@ -198,7 +193,7 @@ function Skills() {
         />
         
         {/* Single Horizontal Scrolling Container */}
-        <div className="relative overflow-hidden w-full py-6">
+        
           {/* Gradient overlays for fade effect on edges */}
           <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-gray-900 dark:via-gray-900/80 z-10 pointer-events-none"></div>
           <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white via-white/80 to-transparent dark:from-gray-900 dark:via-gray-900/80 z-10 pointer-events-none"></div>
@@ -286,8 +281,8 @@ function Skills() {
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </motion.div>
+       
+     
     </section>
   );
 }

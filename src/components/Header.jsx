@@ -50,7 +50,7 @@ function Header() {
     }
   };
   const gradientShift = {
-    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+    
     transition: {
       duration: 8,
       repeat: Infinity,
@@ -75,24 +75,21 @@ function Header() {
     }
   };
   return (
-    <>
-      <nav className="flex justify-between items-center px-6 md:px-12 py-4 sticky top-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-sm border-b border-gray-200 dark:border-gray-800">
-        <h1 className="text-2xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Abinaya's<span className="text-gray-800 dark:text-white">Portfolio</span>
-        </h1>
-        <div className="flex space-x-6 items-center">         
-          <a href="#about" className="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600 transition hover:text-lg dark:hover:text-blue-600 dark:hover:text-lg">About</a>
-          <a href="#skills" className="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600 transition hover:text-lg dark:hover:text-blue-600 dark:hover:text-lg">Skills</a>
-          <a href="#projects" className="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600 transition hover:text-lg dark:hover:text-blue-600 dark:hover:text-lg">Projects</a>
-          <a href="#contact" className="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600 transition hover:text-lg dark:hover:text-blue-600 dark:hover:text-lg">Contact</a>          
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:scale-110 transition duration-300"
-          >
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>              
-        </div> 
-      </nav>
+    <>    
+       <nav className="flex justify-between items-center px-3 sm:px-4 py-1.5 sm:py-2 sticky top-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-sm">
+  <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+    Abinaya's<span className="text-gray-800 dark:text-white text-sm sm:text-base">Portfolio</span>
+  </h1>
+  <div className="flex space-x-2 sm:space-x-4 items-center">
+    <a href="#about" className="nav-link text-xs sm:text-sm font-medium hover:text-blue-600 dark:hover:text-blue-600 ">About</a>
+    <a href="#skills" className="nav-link text-xs sm:text-sm font-medium hover:text-blue-600 dark:hover:text-blue-600 ">Skills</a>
+    <a href="#projects" className="nav-link text-xs sm:text-sm font-medium hover:text-blue-600 dark:hover:text-blue-600 ">Projects</a>
+    <a href="#contact" className="nav-link text-xs sm:text-sm font-medium hover:text-blue-600 dark:hover:text-blue-600 ">Contact</a>
+    <button onClick={toggleTheme} className="p-1 rounded-full">
+      {darkMode ? <Sun size={14} /> : <Moon size={14} />}
+    </button>
+  </div>
+</nav>
 
       <motion.section 
         variants={heroContainerVariants}
@@ -102,23 +99,21 @@ function Header() {
       >              
         {/* Hero Content */}
         <div className="relative z-10 text-center">
-          <motion.h1
+          <motion.h3
             variants={textVariants}
-            className="text-5xl md:text-6xl font-extrabold mb-4"
+            className="text-3xl md:text-6xl font-extrabold mb-4"
           >
             <motion.span 
-              animate={gradientShift}
-              className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent inline-block bg-[length:200%]"
-            >
-              Hi, I'm Abinayapriya K
-            </motion.span>
-          </motion.h1>
+  animate={gradientShift}
+  className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent sm:leading-normal">
+  Hi, I'm Abinayapriya K
+</motion.span>
+          </motion.h3>
 
           <motion.div variants={textVariants}>
             <motion.p
               animate={pulseAnimation}
-              className="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mt-2 font-semibold inline-flex items-center gap-1 flex-wrap"
-            >
+              className="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mt-2 font-semibold inline-flex items-center gap-1 flex-wrap">
               Frontend Developer | React Enthusiast
             </motion.p>
           </motion.div>
@@ -133,18 +128,17 @@ function Header() {
           {/* Buttons */}
           <motion.div
             variants={textVariants}
-            className="mt-8 flex gap-5 justify-center md:justify-center"
-          >
+            className="mt-8 flex gap-2 justify-center md:justify-center md:flex-wrap sm:flex-wrap"
+>
             <motion.a
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               href="#projects"
-              className="relative px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold shadow-lg overflow-hidden group cursor-pointer"
+              className="relative px-3 py-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold shadow-lg overflow-hidden group cursor-pointer"
             >
               <motion.span 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-45"
+                className="absolute bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-45"
                 variants={buttonShine}
-                initial="initial"
                 whileHover="hover"
               />
               <span className="relative z-10">✨ Explore Work</span>
@@ -154,7 +148,7 @@ function Header() {
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               href="#contact"
-              className="px-6 py-3 rounded-full border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300 cursor-pointer"
+              className="px-3 py-2 rounded-full border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300 cursor-pointer md:p-2 "
             >
               📧 Contact
             </motion.a>

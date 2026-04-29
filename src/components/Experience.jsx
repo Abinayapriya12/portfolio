@@ -14,8 +14,7 @@ function Experience() {
         "Styled applications using Tailwind CSS and bootstrap",
         "Used GitHub for version control"
       ],
-      technologies: ["React", "HTML", "CSS", "JavaScript", "Tailwind CSS","Bootstrap", "GitHub"],
-      icon: "💻"
+      
     }
   ];
 
@@ -50,7 +49,6 @@ function Experience() {
                 </h3>
               </div>
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                <span>📅</span>
                 <span>{exp.period}</span>
               </div>
             </div>
@@ -64,18 +62,6 @@ function Experience() {
                 </li>
               ))}
             </ul>
-
-            {/* Technologies */}
-            <div className="flex flex-wrap gap-2">
-              {exp.technologies.map((tech, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
           </motion.div>
         ))}
       </div>
