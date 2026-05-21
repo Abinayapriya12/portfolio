@@ -6,284 +6,180 @@ function Skills() {
   const sectionRef = useRef(null);
 
   const skills = [
-    { name: "HTML", percent: 90, color: "#E34F26", icon: "🌐", description: "Semantic HTML5, Accessibility" },
-    { name: "CSS", percent: 85, color: "#1572B6", icon: "🎨", description: "Flexbox, Grid, Animations" },
-    { name: "JavaScript", percent: 80, color: "#F7DF1E", icon: "⚡", description: "ES6+, Async, DOM" },
-    { name: "React", percent: 75, color: "#61DAFB", icon: "⚛️", description: "Hooks, Context, Router" },
-  ];
+    {
+      name: "HTML",
+      percent: 90,
+      color: "#E34F26",
+      icon: "https://images.seeklogo.com/logo-png/20/2/html5-logo-png_seeklogo-206834.png",
+      description: "Semantic HTML5, Accessibility"
+    },{
+      name: "CSS",
+      percent: 85,
+      color: "#1572B6",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      description: "Flexbox, Grid, Animations"
+    },{
+      name: "JavaScript",
+      percent: 80,
+      color: "#F7DF1E",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      description: "ES6+, Async, DOM"
+    },{
+      name: "React",
+      percent: 75,
+      color: "#61DAFB",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      description: "Hooks, Context, Router"
+    },
+    {
+      name: "Mongodb",
+      percent: 60,
+      color: "#306D29",
+      icon: "https://icon.icepanel.io/Technology/svg/MongoDB.svg",
+      description: "Hooks, Context, Router"
+    },];
 
-  const otherTechnologies = [
-    { name: "Tailwind CSS", icon: "🎨", color: "#06B6D4"},
-    { name: "Bootstrap", icon: "🚀", color: "#7952B3"},
-    { name: "GitHub", icon: "🐙", color: "#181717"},
-    { name: "TypeScript", icon: "📘", color: "#3178C6"},
-   
+  const otherTechnologies =[
+    {
+      name: "Tailwind CSS",
+      icon: "https://static.cdnlogo.com/logos/t/42/tailwind-css_thumb.png",
+      color: "#06B6D4",
+      description: "Utility-first CSS framework"
+    },
+    {
+      name: "Bootstrap",
+      icon: "https://miro.medium.com/v2/resize:fit:384/1*F5EXvmYqWIYVlujefbaS-Q.png",
+      color: "#7952B3",
+      description: "Responsive UI framework"
+    },
+    {
+      name: "GitHub",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+      color: "#181717",
+      description: "Version control & collaboration"
+    },
+    {
+      name: "TypeScript",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      color: "#3178C6",
+      description: "Typed JavaScript"
+    },
   ];
 
   const scrollingTechnologies = [...otherTechnologies, ...otherTechnologies, ...otherTechnologies];
-
   const radius = 40;
-  const circumference = 2 * Math.PI * radius;
+  const circumference = 2 * Math.PI * radius;   //pi=3.14
 
-  useEffect(() => {
+   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.disconnect();
-        }
+          observer.disconnect();}
       },
-      { threshold: 0.2 }
     );
-
     if (sectionRef.current) {
       observer.observe(sectionRef.current);
     }
-
     return () => observer.disconnect();
   }, []);
-
   return (
-    <section ref={sectionRef} id="skills" className="px-6 md:py-16 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
-            initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              opacity: 0,
-              scale: 0
-            }}
-            animate={{
-              y: [null, -100, -200],
-              opacity: [0, 0.5, 0],
-              scale: [0, 1, 0]
-            }}
-            transition={{
-              duration: Math.random() * 4 + 3,
-              repeat: Infinity,
-              delay: Math.random() * 5,
-              ease: "linear"
-            }}
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`
-            }}
-          />
-        ))}
-      </div>
+    <section
+      ref={sectionRef}
+      id="skills"
+      className="px-6 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden">
 
       {/* Title Section */}
       <div className="text-center mb-12 relative z-10">
-        <motion.h2 
-          className="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
-          initial={{ y: -30, opacity: 0 }}
-          animate={isVisible ? { y: 0, opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.h2
+          className="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"  >
           Skills
         </motion.h2>
-        <motion.div 
-          className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"
-          initial={{ width: 0 }}
-          animate={isVisible ? { width: 96 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        />
-        <motion.p 
+
+        <motion.div
+          className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full" />
+
+        <motion.p
           className="text-gray-600 dark:text-gray-400 mt-4 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
+          transition={{ duration: 0.6, delay: 0.3 }}>
           Mastery in modern web technologies with hands-on experience
         </motion.p>
       </div>
 
-      {/* Main Skills Grid */}
+      {/* Skills Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-20 relative z-10">
         {skills.map((skill, i) => {
-          const strokeValue = (isVisible ? skill.percent : 0) / 100 * circumference;
-          
+          const strokeValue =
+            (isVisible ? skill.percent : 0) / 100 * circumference;
+
           return (
             <motion.div
               key={i}
-              className="group relative flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden"
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              animate={isVisible ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
-            >
-              <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45"
-                initial={{ x: '-100%' }}
-                whileHover={{ x: '200%' }}
-                transition={{ duration: 0.8 }}
-              />
-              
-              <motion.div 
-                className="text-5xl mb-3"
-                animate={{ 
-                  scale: isVisible ? [1, 1.1, 1] : 1,
-                }}
-                transition={{ 
-                  duration: 2, 
-                  repeat: Infinity,
-                  repeatDelay: 3,
-                  delay: i * 0.2
-                }}
-              >
-                {skill.icon}
+              className="flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden"             >
+              {/* Icon */}
+              <motion.div className="text-5xl mb-3">
+                <img src={skill.icon} className="w-12 h-12" />
               </motion.div>
-
+              
+              {/* Progress Circle */}
               <div className="relative w-28 h-28 mb-4">
                 <svg className="w-28 h-28 -rotate-90">
-                  <circle cx="56" cy="56" r={radius} stroke="currentColor" strokeWidth="8" fill="none" className="text-gray-200 dark:text-gray-700" />
+                  <circle cx="56" cy="56" r={radius} stroke="currentColor" strokeWidth="8" fill="none"className="text-gray-200 dark:text-gray-700"/>
                   <motion.circle
-                    cx="56"
-                    cy="56"
-                    r={radius}
-                    stroke={skill.color}
-                    strokeWidth="8"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    initial={{ strokeDashoffset: circumference }}
-                    animate={{ strokeDashoffset: circumference - strokeValue }}
-                    transition={{ duration: 1.5, ease: "easeOut", delay: i * 0.1 }}
-                  />
+                    cx="56"cy="56"
+                     r={radius}
+                      stroke={skill.color} 
+                      strokeWidth="8" 
+                      fill="none" 
+                      strokeLinecap="round" 
+                      strokeDasharray={circumference} 
+                      initial={{ strokeDashoffset: circumference }}
+                    animate={{
+                      strokeDashoffset: circumference - strokeValue,
+                    }}
+                    transition={{ duration: 1.5, ease: "easeOut"}}/>
                 </svg>
-                <motion.div 
-                  className="absolute inset-0 flex items-center justify-center"
-                  initial={{ scale: 0 }}
-                  animate={isVisible ? { scale: 1 } : {}}
-                  transition={{ delay: 0.3 + i * 0.1, type: "spring" }}
-                >
+                  <div className="absolute inset-0 flex items-center justify-center">
                   <span className="font-bold text-xl text-gray-800 dark:text-white">
                     {isVisible ? skill.percent : 0}%
                   </span>
-                </motion.div>
+                </div>
               </div>
 
-              <motion.p 
-                className="font-bold text-lg mb-2 text-gray-800 dark:text-white"
-                whileHover={{ scale: 1.05 }}
-              >
+              <p className="font-bold text-lg mb-2 text-gray-800 dark:text-white">
                 {skill.name}
-              </motion.p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 text-center">{skill.description}</p>
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+                {skill.description}
+              </p>
             </motion.div>
           );
         })}
       </div>
 
-      
-        <motion.h3 
-          className="text-2xl justify-center md:text-3xl font-bold mb-2 text-gray-800 dark:text-white"
-          whileHover={{ scale: 1.02 }}
-        >
-          Other Technologies
-        </motion.h3>
-        <motion.div 
-          className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mb-6"
-          initial={{ width: 0 }}
-          animate={isVisible ? { width: 80 } : {}}
-          transition={{ duration: 0.6, delay: 0.7 }}
-        />
-        
-        {/* Single Horizontal Scrolling Container */}
-        
-          {/* Gradient overlays for fade effect on edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-gray-900 dark:via-gray-900/80 z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white via-white/80 to-transparent dark:from-gray-900 dark:via-gray-900/80 z-10 pointer-events-none"></div>
-          
-          {/* Animated Scroll Row - Right to Left */}
-          <motion.div 
-            className="flex gap-4 py-4"
-            animate={{
-              x: [0, -100 * (scrollingTechnologies.length / 2)]
-            }}
-            transition={{
-              duration: 40,
-              repeat: Infinity,
-              ease: "linear",
-              repeatType: "loop"
-            }}
-            style={{ width: `${scrollingTechnologies.length * 200}px` }}
-          >
-            {scrollingTechnologies.map((tech, idx) => (
-              <motion.div
-                key={`scroll-${idx}`}
-                className="group relative flex-shrink-0"
-                whileHover={{ 
-                  scale: 1.1, 
-                  y: -8,
-                  transition: { type: "spring", stiffness: 400 }
-                }}
-              >
-                <motion.div 
-                  className="px-6 py-3 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 cursor-default border border-gray-200 dark:border-gray-600"
-             
-                >
-                  <div className="flex items-center gap-3">
-                    {/* Animated Icon */}
-                    <motion.span 
-                      className="text-2xl"
-                      animate={{
-                        rotate: [0, 5, -5, 0],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        repeatDelay: idx * 0.1
-                      }}
-                      whileHover={{
-                        rotate: 360,
-                        scale: 1.3,
-                        transition: { duration: 0.4 }
-                      }}
-                    >
-                      {tech.icon}
-                    </motion.span>
-                    
-                    {/* Technology Name */}
-                    <motion.span 
-                      className="font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap"
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      {tech.name}
-                    </motion.span>
+      {/* Other Technologies */}
+      <motion.h3 className="text-2xl text-center font-bold mb-6 text-gray-800 dark:text-white">
+        Other Technologies
+      </motion.h3>
 
-                    {/* Tooltip/Popup on hover */}
-                    <motion.div
-                      className="absolute -top-12 left-1/2 transform -translate-x-1/2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-20 shadow-lg"
-                      initial={{ opacity: 0, y: 10 }}
-                      whileHover={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {tech.description}
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
-                    </motion.div>
-                  </div>
-                </motion.div>
-                
-                {/* Glow effect on hover */}
-                <motion.div 
-                  className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{
-                    background: `radial-gradient(circle, ${tech.color}60, transparent)`,
-                    filter: 'blur(12px)',
-                    zIndex: -1
-                  }}
-                  whileHover={{ scale: 1.05 }}
-                />
-              </motion.div>
-            ))}
+      <motion.div
+        className="flex gap-4 py-4"
+        animate={{ x: [0, -100 * (scrollingTechnologies.length / 2)] }}
+        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+      style={{ width: `${scrollingTechnologies.length * 200}px` }} 
+      >
+        {scrollingTechnologies.map((tech, idx) => (
+          <motion.div
+            key={idx}
+            className="flex items-center gap-3 px-6 py-3 bg-gray-100 dark:bg-gray-800 rounded-xl shadow-md">
+            <img src={tech.icon} className="w-6 h-6" />
+            <span className="font-semibold">{tech.name}</span>
           </motion.div>
-       
-     
-    </section>
+        ))}
+          </motion.div>
+      </section>
   );
 }
 

@@ -14,7 +14,7 @@ dark:from-gray-900 dark:to-gray-800">
               <button className="px-4 py-2 bg-white text-black rounded-lg cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">GitHub</button>
               </a>
               <a href="https://www.linkedin.com/in/abinayapriya-k-92a7422a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-<button className="px-4 py-2 bg-white text-black rounded-lg cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+             <button className="px-4 py-2 bg-white text-black rounded-lg cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
             LinkedIn
           </button></a>
             </div>

@@ -42,7 +42,7 @@ function Projects() {
     },
   };
   return (
-        <section id="projects" className=" px-10 py-16">
+        <section id="projects" className="px-6 py-16 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden">
       
         <div className="text-center mb-12 relative z-10">
               <motion.h2
@@ -66,7 +66,7 @@ function Projects() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project, i) => (
           
-          <div key={i} className="relative group p-5 rounded-2xl shadow-md overflow-hidden transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <div key={i} className="relative group p-5 rounded-2xl shadow-md overflow-hidden transition duration-300 hover:-translate-y-2 hover:shadow-xl dark:bg-gray-800">
   <img
     src={project.image}
     alt={project.title}

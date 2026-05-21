@@ -19,7 +19,7 @@ function Experience() {
   ];
 
   return (
-    <section id="experience" className="px-6 md:px-16 py-20 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+    <section id="experience" className="px-6 md:px-16 py-16 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       
       {/* Title */}
       <div className="text-center mb-12">

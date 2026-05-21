@@ -13,7 +13,6 @@ function App() {
     
   return (
     <>
-   
    <div className=" dark:bg-black  dark:text-white">
       <Header/>
       <About/>
@@ -23,7 +22,6 @@ function App() {
       <Experience/>
       <Resume/>
       <Footer/>
-      
       </div> 
     </>
   )
